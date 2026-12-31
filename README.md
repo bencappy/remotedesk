@@ -28,9 +28,13 @@ it shows. Check that the 6-digit security code is the same on both computers
 
 ## Good to know
 
-- **Network:** both computers must be on the same network, and the host's
-  firewall must allow incoming connections. Otherwise run `relay-linux` on a
-  server and add `--relay host:port --relay-fingerprint <hash>` to the host command.
+- **Network:** works between different networks. Both computers connect out to a
+  small relay, which only passes along encrypted data and cannot see your screen
+  or input. It has a daily traffic limit.
+- **Other ways to connect:** add `--listen :8443` to the host command to skip the
+  relay on a network you share, or run your own `relay-linux` and add
+  `--relay host:port --relay-fingerprint <hash>`.
+- **Time limit:** a printed command works once, for 10 minutes.
 - **Mac hosts:** allow your terminal app under System Settings > Privacy &
   Security > Screen Recording and Accessibility, then restart it.
 - **Unsigned:** the programs are not signed by Apple or Microsoft, so your system
